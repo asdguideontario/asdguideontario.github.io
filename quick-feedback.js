@@ -1,4 +1,4 @@
-/* Quick feedback v1.1 — diagnostic and retry-state correction. Shared by ASD and ADHD.
+/* Quick feedback v1.2 — visible delivery diagnostics. Shared by ASD and ADHD.
  * Quick feedback: only sends a rating after a deliberate click. No automatic pageviews. */
 (()=>{
 'use strict';
@@ -16,12 +16,14 @@ const heading=panel.querySelector('[data-guide-label="helpful"]'),intro=panel.qu
 for(const n of [heading,intro,reportText])if(n)n.removeAttribute('data-guide-label');
 const fallback=links.map(x=>x.getAttribute('href'));
 const buttons=links.map((a,i)=>{const b=document.createElement('button');b.type='button';b.className='guide-vote';b.setAttribute('aria-pressed','false');b.textContent=ratings[i];a.replaceWith(b);return b;});
-let state='idle',selected=-1,activeImage=null;
+let state='idle',selected=-1,activeImage=null,diagnostic='';
+const version='1.2';
+panel.dataset.quickFeedbackVersion=version;
 const key='family-guide-quick-rating-v1:'+page;
 try{const saved=JSON.parse(sessionStorage.getItem(key)||'null');if(saved&&ratings.includes(saved.rating)&&saved.state==='sent'){selected=ratings.indexOf(saved.rating);state='sent';}}catch(e){}
 function save(){try{if(state==='sent')sessionStorage.setItem(key,JSON.stringify({rating:ratings[selected],state}));else sessionStorage.removeItem(key);}catch(e){}}
 function localized(){const code=(document.documentElement.lang||'en');const base=code.split('-')[0];const lang=labels[code]?code:labels[base]?base:'en';return {lang,dir:['ar','fa','ur'].includes(lang)?'rtl':'ltr',t:labels[lang]};}
-function render(){const {lang,dir,t}=localized();function put(el,text){if(!el)return;el.textContent=text;el.lang=lang;el.dir=dir;}put(heading,t[0]);put(intro,t[4]);put(reportText,t[10]);buttons.forEach((b,i)=>{put(b,t[i+1]);b.setAttribute('aria-pressed',String(selected===i));if(state!=='idle')b.setAttribute('aria-disabled','true');else b.removeAttribute('aria-disabled');});put(status,state==='pending'?t[5]:state==='sent'?t[6]:state==='failed'?t[7]:'');more.hidden=selected<0||state==='pending';if(selected>=0){const u=new URL(fallback[selected],document.baseURI);const currentLang=new URLSearchParams(location.search).get('lang')||document.documentElement.lang;if(currentLang&&currentLang!=='en')u.searchParams.set('lang',currentLang);try{const f=new URL(cfg.formUrl);if(f.origin==='https://docs.google.com'&&f.pathname.endsWith('/viewform')&&['ASD','ADHD'].includes(cfg.feedbackSite)){f.searchParams.set('usp','pp_url');for(const [k,v] of Object.entries({site:cfg.feedbackSite,page,mode:'Page helpfulness',helpful:ratings[selected]})){if(!/^\d+$/.test(cfg.fields[k]))throw Error('Missing field');f.searchParams.set('entry.'+cfg.fields[k],v);}u.href=f.href;}}catch(e){}more.href=u.href;put(more,state==='failed'?t[9]:t[8]);}}
+function render(){const {lang,dir,t}=localized();function put(el,text){if(!el)return;el.textContent=text;el.lang=lang;el.dir=dir;}put(heading,t[0]);put(intro,t[4]);put(reportText,t[10]);buttons.forEach((b,i)=>{put(b,t[i+1]);b.setAttribute('aria-pressed',String(selected===i));if(state!=='idle')b.setAttribute('aria-disabled','true');else b.removeAttribute('aria-disabled');});put(status,state==='pending'?t[5]:state==='sent'?t[6]:state==='failed'?t[7]+(diagnostic?' [QF '+version+': '+diagnostic+']':''):'');more.hidden=selected<0||state==='pending';if(selected>=0){const u=new URL(fallback[selected],document.baseURI);const currentLang=new URLSearchParams(location.search).get('lang')||document.documentElement.lang;if(currentLang&&currentLang!=='en')u.searchParams.set('lang',currentLang);try{const f=new URL(cfg.formUrl);if(f.origin==='https://docs.google.com'&&f.pathname.endsWith('/viewform')&&['ASD','ADHD'].includes(cfg.feedbackSite)){f.searchParams.set('usp','pp_url');for(const [k,v] of Object.entries({site:cfg.feedbackSite,page,mode:'Page helpfulness',helpful:ratings[selected]})){if(!/^\d+$/.test(cfg.fields[k]))throw Error('Missing field');f.searchParams.set('entry.'+cfg.fields[k],v);}u.href=f.href;}}catch(e){}more.href=u.href;put(more,state==='failed'?t[9]:t[8]);}}
 function blockedReason(){
  if(!cfg.feedbackHost||!cfg.goatcounterCode)return 'CONFIG_MISSING: feedback-config.js did not load or has missing fields';
  if(location.protocol!=='https:')return 'NOT_HTTPS: use the published HTTPS website';
@@ -34,7 +36,7 @@ function blockedReason(){
  if(!/^[a-z-]+\.html$/.test(page||''))return 'INVALID_PAGE_ID';
  return '';
 }
-function finish(result,reason){if(state!=='pending')return;state=result;save();render();activeImage=null;if(result==='failed')console.warn('[Quick feedback] '+(reason||'UNKNOWN_FAILURE'));}
+function finish(result,reason){if(state!=='pending')return;state=result;diagnostic=result==='failed'?String(reason||'UNKNOWN_FAILURE').split(':')[0]:'';save();render();activeImage=null;if(result==='failed')console.warn('[Quick feedback] '+(reason||'UNKNOWN_FAILURE'));}
 function vote(i){if(state!=='idle')return;selected=i;state='pending';save();render();const reason=blockedReason();if(reason){finish('failed',reason);return;}
  // Documented GoatCounter pixel event API: p=event name, e=1. No URL query, form content, title of sensitive page, screen size, or referrer is sent by this integration.
  const event='helpful-'+page.replace(/\.html$/,'')+'-'+ratings[i].toLowerCase();
