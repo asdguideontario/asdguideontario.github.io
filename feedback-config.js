@@ -1,5 +1,8 @@
 // Public responder link and prefill field IDs only. No credentials.
 window.GUIDE_FEEDBACK_CONFIG = {
+  "goatcounterCode": "asdguideontario",
+  "feedbackHost": "asdguideontario.github.io",
+  "feedbackSite": "ASD",
   "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLScX0cqWNFCnDDTQSQRpCcr0SJKT5iHQe6IKUglygHsp5cWLNQ/viewform",
   "fields": {
     "site": "507717976",
