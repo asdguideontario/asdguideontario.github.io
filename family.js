@@ -697,7 +697,7 @@
     }
     if(page==='tools-guide'){
       for(const a of all('#glance a.asd-r4-card-link')){
-        if(!/^(cards|first-then|schedule|asd-tools|screen-time|behaviour-guide|social-skills|reward-charts)\.html/.test(a.getAttribute('href'))||(a.pathname.endsWith('/behaviour-guide.html')&&a.hash))continue;
+        if(!/^(cards|first-then|schedule|asd-tools|screen-time|behaviour-guide|social-skills|reward-charts)\.html/.test(a.getAttribute('href'))||(a.pathname.endsWith('/behaviour-guide.html')&&a.hash&&a.hash!=='#p234-practice'))continue;
         const tag=el('span','fv-badge'),text=el('span');tag.append(icon('print'),text);a.append(tag);refresh.push(()=>text.textContent=tr(3));
       }
     }
