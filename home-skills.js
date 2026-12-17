@@ -44,6 +44,7 @@
       for(const section of skills) section.open=section===active;
       area.classList.toggle('hs-picked',!!active);
       area.setAttribute('aria-labelledby',active?'choice-'+active.id:'hs-question');
+      window.dispatchEvent(new Event('home-situation'));
       if(active){
         focusOn(active.querySelector('summary'));
         area.scrollIntoView({block:'start',behavior:'instant'});
