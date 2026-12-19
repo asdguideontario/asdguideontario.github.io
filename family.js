@@ -7,7 +7,7 @@
   const all=(s,scope=document)=>Array.from(scope.querySelectorAll(s));
   const menu=()=>$('#portal-language,#lang,#qglang');
   const lang=()=>menu()?.value || (menu()?'en':document.documentElement.lang.split('-')[0]);
-  const words=(en,es)=>lang()==='es'?es:en;
+  const words=window.familyLocale.t;
   const labels={
     en:['Use on screen','Print','Close','On screen or on paper','Printable','Back','Next'],
     es:['Usar en pantalla','Imprimir','Cerrar','En pantalla o en papel','Para imprimir','Volver','Siguiente'],
@@ -123,7 +123,7 @@
     window.print();
   }
   window.addEventListener('afterprint',endPrint);
-  function pager(items,paint){
+  function pager(items,paint,initial=0){
     let idx=0;const row=el('div','fv-pages'),count=el('span','fv-count');count.setAttribute('aria-live','polite');
     const back=button(tr(5),()=>draw(idx-1)),next=button(tr(6),()=>draw(idx+1),'fv-solid');
     function draw(i){
@@ -132,11 +132,11 @@
       panel.replaceChildren();paint(items[i],i);panel.scrollTop=0;
     }
     if(items.length>1){row.append(back,count,next);foot.prepend(row)}
-    if(items.length)draw(0);
+    if(items.length)draw(Math.min(initial,items.length-1));
   }
   const names={
     cards:['Communication cards','Tarjetas de comunicación','Tap a card to enlarge it or hear the words. Print and cut out the cards you tick.','Toque una tarjeta para ampliarla o escucharla. Imprima y recorte las que marque.'],
-    first:['First–then boards','Tableros «Primero y después»','Show one board at a time or cut out the pictures to move them by hand.','Muestre un tablero a la vez o recorte las imágenes para moverlas a mano.'],
+    first:['First–then boards','Tableros «Primero y después»','Show the board at your child’s pace. Add a silent timer to the first activity if it helps, or print the pictures.','Muestre el tablero al ritmo de su hijo. Si le ayuda, añada un temporizador silencioso a la primera actividad. También puede imprimir las imágenes.'],
     reward:['Reward charts','Tablas de recompensas','Tap a space to add a star or print a chart with cut-out tokens.','Toque una casilla para añadir una estrella o imprima la tabla con fichas recortables.'],
     schedule:['Visual schedules','Horarios visuales','Tick off steps together or print a copy to put on the wall.','Marquen juntos los pasos o impriman una copia para la pared.'],
     maker:['Social story','Historia social','Read together when your child feels calm. Ask what they would change. You can cut out the printed pages to make a booklet.','Lean juntos cuando su hijo esté tranquilo. Pregúntele qué cambiaría. Pueden recortar las páginas impresas para hacer un librito.'],
@@ -162,13 +162,39 @@
     if(lang()==='en'||lang()==='es')return words(...names[key]);
     return clean(ref)||tr(4);
   }
+  // Keep reading, paging and check-offs in reach. Return to the same item
+  // before making edits, clearing an entire chart or printing.
+  function offerHandoff(key,direct=false){
+    if(!popup?.open)return;
+    if(!['cards','schedule','first','reward','day','routine','situations','story','screen'].includes(key))return;
+    if(!panel.querySelector('.fv-tiles,.fv-steps,.fv-pair,.fv-stars,.fv-day,.fv-routine,.fv-board,.fv-report,.fv-compare,.fv-list'))return;
+    if(panel.querySelector('.fv-board')&&!panel.querySelector('.fv-pair,.fv-steps,.fv-stars')&&['first','schedule','reward'].includes(key))return;
+    const bar=$('.fv-top',popup),exit=$('.fv-close',bar);
+    const change=button(words('Child view','Modo infantil'),toggle,'fv-mode');
+    change.setAttribute('aria-pressed','false');
+    const enter=el('div','fv-handoff');enter.append(change);foot.prepend(enter);
+    function toggle(){
+      if(direct&&popup.classList.contains('fv-child')){close();return}
+      if(key==='first'&&!popup.classList.contains('fv-child')&&window.firstThenTimer&&!window.firstThenTimer.commit())return;
+      const on=popup.classList.toggle('fv-child');
+      change.setAttribute('aria-pressed',String(on));
+      change.firstElementChild.textContent=on?words('Parent view','Modo adulto'):words('Child view','Modo infantil');
+      if(on)bar.insertBefore(change,exit);else enter.append(change);
+      change.focus({preventScroll:true})
+    }
+    function cancel(e){if(popup.classList.contains('fv-child')){e.preventDefault();toggle()}}
+    popup.addEventListener('cancel',cancel);
+    popup.addEventListener('close',()=>{
+      popup.classList.remove('fv-child');change.remove();popup.removeEventListener('cancel',cancel)
+    },{once:true})
+  }
   function strip({key,before,after,host,source,view,print,ref,jump,compact=false}){
     if(!before&&!after&&!host)return;
     const group=el('div','fv-strip'+(compact?' fv-compact':''));group.dataset.material=key;group.setAttribute('role','group');
     const title=()=>nameOf(key,ref), runPrint=print||(()=>source.click());
     const body=el('div','fv-info'),label=el('strong','fv-label'),hint=el('span','fv-hint');
     const actions=el('div','fv-actions');
-    const use=button('',()=>view(title(),runPrint),'fv-solid fv-use','screen');
+    const use=button('',()=>{view(title(),runPrint);offerHandoff(key)},'fv-solid fv-use','screen');
     const out=button('',runPrint,'fv-output','print');
     actions.append(use,out);body.append(label,hint);group.append(icon('paper'),body,actions);
     if(host)host.append(group);else if(after)after.after(group);else before.before(group);
@@ -275,11 +301,20 @@
   function boards(key,area,source){
     const root=$(area),box=$(source);
     const boards=()=>Array.from(root.children);
-    function view(title,send){
-      openView(title,send);
+    const timed=()=>key==='first'&&window.firstThenTimer?.available();
+    function view(title,send,only=null){
       const rows=boards();
+      if(timed()&&!window.firstThenTimer.commit(only||rows[window.firstThenTimer.index()]))return;
+      openView(title,send);
+      if(timed()){
+        popup.classList.add('bt-display');
+        popup.addEventListener('close',()=>{
+          popup.classList.remove('bt-display');window.firstThenTimer.leaveView()
+        },{once:true})
+      }
       function paint(_,i){
         const current=()=>boards()[i],card=current();
+        if(timed())window.firstThenTimer.selectView(card);
         const heading=$('.scname',card)?.value||clean($('.chead strong',card))||title;
         const item=el('div','fv-board');
         item.append(el('h3','',heading));
@@ -307,6 +342,7 @@
           for(const example of all('.ftideas button[data-tpl]')){
             item.append(button(example.textContent,()=>{example.click();panel.replaceChildren();foot.querySelector('.fv-pages')?.remove();pager(boards(),paint);
               const nav=$('.fv-pages',foot);if(nav)for(let z=1;z<boards().length;z++)nav.lastElementChild.click();
+              if(timed()&&!$('.fv-mode',popup))offerHandoff(key);
             }));
           }
           item.append(button(words('Edit my own','Personalizar'),()=>{close();go(card,$('.ftt,.sct',card))},'fv-solid'));return;
@@ -329,13 +365,32 @@
             pair.append(side);
           }
           item.append(pair);
+          if(timed())window.firstThenTimer.preview(card,item);
           const btn=$('.done',card)||$('.reset',card);
           item.append(button(clean(btn),()=>{btn.click();update('.fv-switch')},'fv-solid fv-switch'));
           if($('.ftyay',card))item.append(el('p','',clean($('.ftyay',card))));
         }
       }
-      pager(rows,paint);
+      if(only)paint(null,rows.indexOf(only));
+      else pager(rows,paint,timed()?window.firstThenTimer.index():0);
     }
+    if(key==='first')window.showFirstThenBoard=(card,trigger)=>{
+      if(!timed()||!boards().includes(card))return false;
+      const id=card.dataset.id;
+      const filled=all('.ftt',card).some(f=>f.value.trim())||$('.ftpic img,.ftpic [role=img],.ftpic svg',card);
+      if(!filled){
+        const f=$('.ftt',card);f.focus();window.firstThenTimer.prompt(card);return true
+      }
+      // Open this board in child view directly. Return to the same board after a reset or completion.
+      view(nameOf(key,$('h2',root.parentElement)),()=>box.click(),card);
+      if(!popup?.open)return true;
+      offerHandoff(key,true);$('.fv-mode',popup)?.click();
+      popup.addEventListener('close',()=>{
+        const source=trigger.isConnected?trigger:$('[data-px-show]',boards().find(c=>c.dataset.id===id)||root);
+        source?.focus({preventScroll:true})
+      },{once:true});
+      return true
+    };
     const section=root.parentElement;
     strip({key,after:$(':scope > p',section)||$('h2',section),ref:$('h2',section),source:box,view,jump:true});
   }

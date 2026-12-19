@@ -1,0 +1,269 @@
+/* The same communication symbols keep their proportions in a card, timer or printout. */
+body :is(.ccp,.ccfpic,.pc-symbol,.fp-picture-symbol,.fv-picture,.rt-pic,.rt-pick,.gp-symbol,.pv-imgbox,.scpic,.ftpic,.svnp,.art) svg.ac-symbol,body button[data-need] .ac-symbol,body span[role=img] svg.ac-symbol{width:1.13em!important;height:1.13em!important;max-width:100%;vertical-align:middle;background:#fff;border-radius:.17em;display:inline-block;float:none;flex:none}
+body button[data-need] .ac-symbol{width:1.55em!important;height:1.55em!important;margin-inline-end:.25em}
+body .ac-paper{display:none}
+:is(.ac-dialog,.ac-rail,.ac-paper){
+ --ac-ink:#193b35;--ac-action:#175644;--ac-link:#125843;--ac-muted:#456057;--ac-rule:#aec9be;--ac-base:#fffef9;--ac-1:#e3f3e9;--ac-2:#fff0dc;--ac-3:#eef2d8;--ac-edge:#7c998b;--ac-display:Georgia,serif;
+ font-family:system-ui,sans-serif;font-size:1rem;line-height:1.45;color:var(--ac-ink);text-align:left;overflow-wrap:anywhere;box-sizing:border-box
+}
+body[data-quiet-guide] :is(.ac-dialog,.ac-rail,.ac-paper){
+ --ac-ink:#183856;--ac-action:#21567e;--ac-link:#205b88;--ac-muted:#415d74;--ac-rule:#b6ccdc;--ac-base:white;--ac-1:#e5f3ff;--ac-2:#e2f5f1;--ac-3:#efedfc;--ac-edge:#839fb5;--ac-display:system-ui,sans-serif
+}
+:is(.ac-dialog,.ac-rail,.ac-paper) *{box-sizing:border-box;min-width:0}
+body .ac-dialog button{
+ appearance:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55rem;color:var(--ac-ink);border:1px solid var(--ac-edge);border-radius:.9rem;padding:.55rem .85rem;background:var(--ac-base);min-height:44px;margin:0;line-height:1.3;letter-spacing:normal;text-transform:none;font-weight:650;font-family:inherit;font-size:.98rem;box-shadow:none;white-space:normal;max-width:100%;height:auto;width:auto;text-align:center;overflow-wrap:anywhere
+}
+:is(.ac-dialog,.ac-rail,.ac-paper) .ac-art{display:inline-grid;place-items:center;flex:none;background:#fff;border-radius:.74rem;width:2.9rem;height:2.9rem;padding:.19rem;line-height:1}
+body :is(.ac-dialog,.ac-rail,.ac-paper) .ac-art :is(img,svg){display:block;width:100%;height:100%;object-fit:contain;max-width:100%;max-height:100%;margin:0}
+/* The grid belongs to the available column, including in narrow coaching panels. */
+body #main .ac-rail{
+ display:block;position:static;container-type:inline-size;width:100%;min-width:0;max-width:none;
+ margin:1.05rem 0 1.45rem;padding:0;border:none;background:none;box-shadow:none;overflow:visible;
+ font-family:system-ui,sans-serif;line-height:1.35;text-transform:none;letter-spacing:normal
+}
+body #main #find.hs-picked>.ac-rail,body #main [hidden] .ac-rail{display:none}
+body #main .ac-rail .ac-heading{display:flex;align-items:center;gap:.9rem;margin:0 0 .6rem;padding:0;font:700 1.18rem/1.35 var(--ac-display);color:var(--ac-ink)}
+body #main .ac-rail .ac-heading:after{content:'';flex:1;height:1px;background:var(--ac-rule)}
+body #main .ac-rail .ac-shortcuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.63rem;width:100%;grid-auto-rows:1fr}
+body #main .ac-rail .ac-shortcut{
+ --tone:var(--ac-1);display:flex;grid-column:span 2;align-items:center;justify-content:flex-start;gap:.7rem;
+ min-height:4.8rem;min-width:0;margin:0;width:100%;height:auto;max-width:none;box-sizing:border-box;
+ padding:.76rem .8rem;border:1px solid var(--ac-rule);border-radius:1rem;box-shadow:0 2px 0 #12345308;
+ background:var(--tone);color:var(--ac-ink);appearance:none;cursor:pointer;text-align:left;
+ text-transform:none;white-space:normal;overflow-wrap:anywhere;letter-spacing:normal;text-decoration:none;
+ font-family:system-ui,sans-serif;font-size:1rem;line-height:1.25
+}
+body #main .ac-rail .ac-shortcut:after,body #main .ac-rail .ac-shortcut:before{content:none}
+body #main .ac-rail :is([data-tool=cards],[data-tool=checklist],[data-tool=chat],[data-tool=room],[data-tool=school],[data-tool=time]){--tone:var(--ac-2)}
+body #main .ac-rail :is([data-tool=first],[data-tool=book],[data-tool=space],[data-tool=search],[data-tool=ages],[data-tool=play]){--tone:var(--ac-3)}
+body #main .ac-rail .ac-label{display:grid;gap:.21rem;min-width:0;padding:0;margin:0;white-space:normal;text-align:inherit}
+body #main .ac-rail .ac-label strong{display:block;color:var(--ac-ink);font:700 1.055rem/1.22 var(--ac-display);letter-spacing:normal;margin:0;padding:0}
+body #main .ac-rail .ac-label small{display:block;color:var(--ac-muted);font:500 .9rem/1.32 system-ui;letter-spacing:normal;margin:0;padding:0}
+body #main .ac-rail .ac-shortcut .ac-art{width:3.1rem;height:3.1rem;border-radius:.8rem;background:white;padding:.28rem}
+body #main .ac-rail .ac-shortcut:hover{border-color:var(--ac-link);box-shadow:inset 0 0 0 1px var(--ac-link)}
+body #main .ac-rail .ac-shortcut:focus-visible{outline:3px solid var(--ac-link);outline-offset:3px}
+body #main .ac-rail [data-size="5"]>.ac-shortcut:nth-child(-n+2),
+body #main .ac-rail [data-size="4"]>.ac-shortcut{grid-column:span 3}
+body #main .ac-rail [data-size="7"]{grid-template-columns:repeat(12,minmax(0,1fr))}
+body #main .ac-rail [data-size="7"]>.ac-shortcut{grid-column:span 4}
+body #main .ac-rail [data-size="7"]>.ac-shortcut:nth-child(-n+4){grid-column:span 3}
+body #main .ac-rail.ac-mini{margin:.75rem 0 .25rem}
+body #main .ac-mini .ac-shortcuts{gap:.42rem}
+body #main .ac-mini .ac-shortcut{padding:.52rem .48rem;min-height:3.4rem;gap:.42rem}
+body #main .ac-mini .ac-shortcut .ac-art{width:2.25rem;height:2.25rem;padding:.16rem}
+body #main .ac-mini .ac-label strong{font:650 .94rem/1.24 system-ui}
+@container (min-width:56.01rem) and (max-width:67rem){
+ body #main .ac-rail [data-size="7"] .ac-shortcut{padding:.68rem;gap:.5rem}
+ body #main .ac-rail [data-size="7"] .ac-shortcut .ac-art{width:2.55rem;height:2.55rem}
+ body #main .ac-rail [data-size="7"] .ac-label strong{font-size:1rem}
+}
+@container (max-width:56rem){
+ body #main .ac-rail:not(.ac-mini) .ac-shortcut{padding:.65rem;flex-direction:column;text-align:center;gap:.38rem;justify-content:center}
+ body #main .ac-rail:not(.ac-mini) .ac-label strong{font-size:1rem;hyphens:auto}
+ body #main .ac-rail:not(.ac-mini) .ac-shortcut .ac-art{width:2.65rem;height:2.65rem}
+}
+@container (max-width:40rem){
+ body #main .ac-rail .ac-shortcuts[data-size]{grid-auto-rows:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:.48rem}
+ body #main .ac-rail .ac-shortcuts[data-size]>.ac-shortcut:nth-child(n){grid-column:auto}
+ body #main .ac-rail .ac-shortcuts[data-size]>.ac-shortcut:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;justify-content:center}
+ body #main .ac-rail .ac-label small{display:none}
+
+ body #main .ac-rail:not(.ac-mini) .ac-shortcut{flex-direction:row;text-align:left;padding:.52rem;gap:.5rem;min-height:3.9rem;justify-content:flex-start}
+ body #main .ac-rail:not(.ac-mini) .ac-label strong{font:680 .97rem/1.25 system-ui;hyphens:auto}
+ body #main .ac-rail:not(.ac-mini) .ac-shortcut .ac-art{width:2.4rem;height:2.4rem;padding:.18rem}
+}
+@container (max-width:25rem){
+ body #main .ac-rail:not(.ac-mini) .ac-shortcut{flex-direction:column;text-align:center;gap:.3rem;padding:.46rem .25rem}
+ body #main .ac-rail:not(.ac-mini) .ac-label strong{font-size:.93rem}
+ body #main .ac-rail .ac-shortcuts[data-size]{grid-auto-rows:auto}
+ body #main .ac-mini .ac-shortcuts[data-size]{grid-template-columns:1fr}
+ body #main .ac-mini .ac-shortcuts[data-size]>.ac-shortcut:last-child:nth-child(odd){justify-content:flex-start}
+}
+@container (max-width:17rem){
+ body #main .ac-rail .ac-shortcuts[data-size]{grid-template-columns:1fr}
+}
+@media (forced-colors:active){
+ body #main .ac-rail .ac-shortcut{border:2px solid ButtonText}
+ body #main .ac-rail .ac-shortcut .ac-art{forced-color-adjust:none}
+}
+html.ac-active{overflow:hidden}
+body dialog.ac-dialog{background:var(--ac-base);color:var(--ac-ink);padding:0;margin:auto;inset:0;position:fixed;border:1px solid var(--ac-rule);border-radius:1.4rem;width:min(42rem,96vw);max-width:96vw;height:auto;max-height:95vh;max-height:95dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 90px #10253f38;z-index:99999;scroll-padding-top:5rem}
+body dialog.ac-dialog:not([open]){display:none}
+.ac-dialog::backdrop{background:rgba(17,37,51,.6)}
+body .ac-dialog .ac-head{background:var(--ac-base);display:flex;align-items:center;justify-content:space-between;gap:.6rem;position:sticky;top:0;z-index:1;padding:.66rem 1.1rem;border-bottom:1px solid var(--ac-rule)}
+body .ac-dialog .ac-head h2{color:inherit;background:none;font:700 1.45rem/1.15 var(--ac-display);letter-spacing:normal;border:0;padding:0;margin:0}
+body .ac-dialog button.ac-close{flex:none;background:var(--ac-1);border-color:transparent}
+body .ac-dialog .ac-content{padding:.85rem 1.1rem 1.25rem;display:grid;gap:.78rem;grid-template-columns:minmax(0,1fr)}
+body .ac-dialog :is(p,summary,li,label,strong,span){color:inherit;margin:0;padding:0;line-height:1.4;font-size:inherit}
+body .ac-dialog .ac-live,body .ac-say{display:flex;align-items:center;justify-content:space-between;background:var(--ac-1);gap:.6rem;padding:.45rem .7rem;border-radius:.9rem;min-height:4.35rem}
+body .ac-dialog .ac-live .ac-message{font-size:.95rem;font-weight:550}
+body .ac-dialog .ac-chosen .ac-message{font-size:1.28rem;font-weight:750}
+body .ac-say{justify-content:start;background:var(--ac-2)}
+body .ac-say strong{font:700 1.15rem/1.35 var(--ac-display)}
+body .ac-dialog .ac-live button{flex:none}
+body .ac-grid{display:grid;gap:.6rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+body .ac-dialog button.ac-tile,body .ac-paper .ac-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--ac-base);border:1px solid var(--ac-edge);padding:.5rem .25rem;gap:.25rem;border-radius:.85rem;min-height:4.5rem;font:700 1.07rem/1.17 system-ui;color:var(--ac-ink)}
+body .ac-dialog .ac-tile span:last-child{line-height:1.17}
+body .ac-dialog button.ac-tile .ac-art{width:clamp(2.7rem,7.2vh,4.4rem);height:clamp(2.7rem,7.2vh,4.4rem)}
+body .ac-dialog button.ac-tile[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ac-action);background:var(--ac-1);border-color:var(--ac-action)}
+body .ac-dialog .ac-actions{display:flex;gap:.5rem;align-items:stretch;flex-wrap:wrap}
+body .ac-dialog .ac-actions button{flex:1 1 auto}
+body .ac-dialog button.ac-main{color:white;background:var(--ac-action);border-color:var(--ac-action)}
+body .ac-dialog button.ac-back{justify-self:start}
+body .ac-dialog details.ac-tip{display:block;border:1px solid var(--ac-rule);border-radius:.85rem;padding:.75rem;background:var(--ac-3);margin:0}
+body .ac-dialog details.ac-tip summary{display:list-item;cursor:pointer;font-weight:700;background:transparent}
+body .ac-dialog .ac-tip p{margin:.65rem 0}
+body .ac-dialog a{color:var(--ac-link);text-decoration:underline}
+body .ac-dialog .ac-feedback:not(:empty){background:var(--ac-3);border-radius:.75rem;padding:.8rem}
+body .ac-dialog p:empty{display:none}
+body .ac-dialog .ac-steps{margin:0;padding:0;list-style:none;counter-reset:ac-step}
+body .ac-dialog .ac-steps li{margin:.5rem 0 0;padding:.9rem 0 0 2.5rem;border-top:1px solid var(--ac-rule);position:relative;counter-increment:ac-step}
+body .ac-dialog .ac-steps li:before{content:counter(ac-step);position:absolute;inset:.9rem auto auto 0;background:var(--ac-2);border-radius:50%;width:1.95rem;height:1.95rem;font-weight:bold;display:grid;place-items:center}
+body .ac-dialog .ac-steps p{margin:.28rem 0}
+body .ac-dialog .ac-field{display:grid;gap:.25rem;font-weight:650}
+body .ac-dialog .ac-field :is(input,select){display:block;width:100%;height:auto;min-height:44px;padding:.5rem;border:1px solid var(--ac-edge);border-radius:.55rem;font:400 1rem system-ui;color:var(--ac-ink);background:var(--ac-base);margin:0}
+body .ac-dialog .ac-fields{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+body .ac-dialog .ac-check label{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:.55rem;align-items:center}
+body .ac-dialog .ac-check input{width:1.35rem;height:1.35rem;min-height:0;flex:none}
+body .ac-dialog .ac-preview .ac-tile{min-height:2.9rem;font-size:.9rem;flex-direction:row}
+body .ac-dialog .ac-preview button.ac-tile .ac-art{width:2rem;height:2rem}
+body .ac-dialog button:hover{box-shadow:inset 0 0 0 2px var(--ac-action);border-color:var(--ac-action)}
+body .ac-dialog :is(button,summary,a,input,select):focus-visible{outline:3px solid var(--ac-link);outline-offset:2px}
+@media screen{
+ :is(html[data-theme=dark],body.dark,body[data-theme=dark]) :is(.ac-dialog,.ac-rail){--ac-ink:#f1f7fb!important;--ac-link:#9de0ff!important;--ac-action:#326996!important;--ac-muted:#dae6ee!important;--ac-edge:#92acbb!important;--ac-rule:#648697!important;--ac-base:#152938!important;--ac-1:#23495a!important;--ac-2:#2e4c46!important;--ac-3:#3e4059!important}
+}
+
+@media(max-width:590px){
+ body .ac-dialog .ac-head h2{font-size:1.14rem}
+ body .ac-dialog .ac-head,body .ac-dialog .ac-content{padding:.6rem .72rem}
+ body .ac-dialog .ac-content{gap:.55rem;padding-bottom:1.1rem}
+ body .ac-dialog .ac-grid{gap:.38rem}
+ body .ac-dialog .ac-grid button.ac-tile{font-size:.94rem;padding:.31rem .1rem}
+ body .ac-dialog .ac-preview button.ac-tile{flex-direction:column;font-size:.84rem}
+ body .ac-dialog .ac-live .ac-message{font-size:.88rem}
+ body .ac-dialog .ac-chosen .ac-message{font-size:1.12rem}
+ body .ac-dialog .ac-live{min-height:4.6rem}
+}
+@media(max-width:400px){
+ body .ac-dialog .ac-fields{grid-template-columns:1fr}
+}
+@media(max-height:680px){
+ body .ac-dialog button.ac-tile .ac-art{width:2.32rem;height:2.32rem}
+ body .ac-dialog .ac-head{padding-block:.32rem}
+ body .ac-dialog .ac-content{gap:.42rem}
+}
+@media print{
+ html.ac-active,html.ac-active body.ac-printing{overflow:visible!important;height:auto!important;max-height:none!important}
+ body #main .ac-rail,body .ac-dialog,body.ac-printing>:not(.ac-paper),body .ac-dialog::backdrop{display:none!important}
+ html body.ac-printing>article.ac-paper{display:block!important;position:static!important;visibility:visible!important;background:white!important;color:#152f3d!important;font:11pt/1.25 system-ui!important;width:100%;padding:0;margin:0}
+ body.ac-printing article.ac-paper *{visibility:visible!important;color:#152f3d!important;line-height:1.25}
+ .ac-paper h1{font-size:18pt;margin:0 0 7pt}
+ .ac-paper p,.ac-paper li{font-size:10.5pt;margin:5pt 0}
+ .ac-paper .ac-grid{margin:8pt 0;gap:6pt}
+ .ac-paper .ac-grid .ac-tile{display:flex!important;break-inside:avoid;font-size:12pt;padding:4pt;min-height:0;border:1pt solid #355565}
+ .ac-paper .ac-grid .ac-art{width:47pt;height:47pt}
+ .ac-paper .ac-pair{display:grid;grid-template-columns:24% 1fr;gap:5pt;font-size:10pt;padding:2pt 0;border-bottom:1px solid #bbb}
+ .ac-paper .ac-say{padding:0;min-height:0}
+ .ac-paper .ac-steps{padding-left:18pt}
+ .ac-paper .ac-steps p{margin:1pt 0}
+ .ac-paper li,.ac-paper .ac-pair{break-inside:avoid}
+}
+body .ac-dialog .ac-child{justify-self:start;min-height:44px;color:var(--ac-link);padding:.42rem .72rem}
+body .ac-dialog .ac-only>:not(.ac-child):not(.ac-grid){display:none!important}
+body .ac-dialog .ac-only button.ac-tile .ac-art{width:clamp(3.5rem,15vmin,7rem);height:clamp(3.5rem,15vmin,7rem)}
+body .ac-dialog .ac-only button.ac-tile{font-size:clamp(1rem,3.5vmin,1.4rem);min-height:22vh}
+body .ac-rail .ac-art,body .ac-dialog .ac-art,body .ac-paper .ac-art{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+
+/* The board keeps the same message locations during handoff. */
+body .ac-dialog .ac-child{font-weight:700;background:var(--ac-1);padding-inline:1rem}
+body .ac-dialog .ac-content.ac-communicate.ac-only>.ac-live{display:flex!important}
+body .ac-dialog.ac-handoff .ac-head{position:absolute;clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
+body .ac-dialog.ac-handoff .ac-close{display:none}
+body .ac-dialog.ac-handoff .ac-child{position:sticky;z-index:1;top:0;justify-self:end;background:var(--ac-base)}
+body .ac-dialog .ac-only.ac-communicate button.ac-tile{min-height:clamp(4.3rem,15dvh,9.6rem);font-size:clamp(1rem,2.15vmin,1.28rem)}
+body .ac-dialog .ac-only.ac-communicate button.ac-tile .ac-art{width:clamp(2.5rem,8.5dvh,5rem);height:clamp(2.5rem,8.5dvh,5rem)}
+@media(max-width:40rem){
+ body dialog.ac-dialog.ac-handoff{
+  border-radius:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+ }
+ body .ac-dialog .ac-only.ac-communicate button.ac-tile{font-size:1rem}
+ body .ac-dialog .ac-only button.ac-tile .ac-art{width:min(18vw,14dvh);height:min(18vw,14dvh)}
+ body .ac-dialog .ac-only .ac-child{min-height:46px}
+ body .ac-dialog .ac-only .ac-grid{gap:.45rem}
+ body .ac-dialog .ac-only .ac-live{min-height:3.7rem}
+}
+@media(max-height:37rem){
+ body .ac-dialog .ac-only.ac-communicate button.ac-tile{min-height:3.4rem;flex-direction:row;font-size:1rem;padding:.32rem}
+ body .ac-dialog .ac-only.ac-communicate button.ac-tile .ac-art{width:2.34rem;height:2.34rem}
+ body .ac-dialog .ac-only button.ac-tile{min-height:4rem}
+ body .ac-dialog .ac-only .ac-live{min-height:3rem}
+}
+body #ftPick .art.ac-device-picture{background:#fff;border:1px solid #99b3c6;flex-direction:column;color:#19354a;padding:.15rem;min-height:4.2rem;aspect-ratio:auto}
+body #ftPick .ac-device-picture svg.ac-symbol{width:2.5rem!important;height:2.5rem!important}
+body #ftPick .ac-device-picture span{display:block;font:650 .875rem/1.15 system-ui;color:#19354a;text-align:center;overflow-wrap:anywhere}
+body #ftPick .ac-device-tab{min-height:44px}
+
+/* One communication shortcut. The parent can switch tools in place. */
+body #main .ac-rail [data-size="1"]>.ac-shortcut{grid-column:1/-1}
+body #main .ac-rail [data-size="2"]>.ac-shortcut{grid-column:span 3}
+body #main .ac-rail.ac-mini [data-size="1"]>.ac-shortcut{justify-content:flex-start}
+body .ac-dialog .ac-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.48rem;padding:.8rem 1.1rem .2rem}
+body .ac-dialog .ac-modes button{
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.3rem;
+ background:var(--ac-1);border:2px solid transparent;border-radius:.87rem;
+ min-height:4.2rem;padding:.5rem .24rem;color:var(--ac-ink);font:700 .95rem/1.18 system-ui
+}
+body .ac-dialog .ac-modes button .ac-art{width:2.3rem;height:2.3rem;padding:.16rem;border-radius:.62rem}
+body .ac-dialog .ac-modes button span{line-height:1.2}
+body .ac-dialog .ac-modes button[aria-pressed=true]{background:var(--ac-action);color:white;border-color:var(--ac-action);box-shadow:0 3px 0 var(--ac-rule)}
+body .ac-dialog:is(.ac-handoff,.ac-editing) .ac-modes{display:none}
+body .ac-dialog .ac-library{display:flex;flex:1 1 auto;align-items:center;justify-content:center;min-height:46px;text-align:center;font-weight:650}
+body .ac-dialog .ac-content:has(.ac-deck):not(.ac-only):not(.ac-enlarged){grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:.5rem}
+body .ac-dialog .ac-content:has(.ac-deck)>:not(.ac-child):not(.ac-print){grid-column:1/-1}
+body .ac-dialog .ac-content:has(.ac-deck)>.ac-child{justify-self:stretch}
+body .ac-dialog .ac-content>.ac-print{min-height:44px;color:var(--ac-link);font-weight:650}
+body .ac-dialog .ac-content.ac-enlarged .ac-large .ac-all{font-weight:700}
+body .ac-dialog .ac-content.ac-enlarged .ac-large .ac-actions{display:flex!important}
+body .ac-dialog .ac-content.ac-only:has(.ac-deck)>.ac-child{justify-self:end}
+body .ac-dialog .ac-deck button.ac-tile{min-height:5.25rem}
+body .ac-dialog .ac-deck button.ac-tile .ac-art{height:clamp(2.45rem,7dvh,3.6rem);width:clamp(2.45rem,7dvh,3.6rem)}
+body .ac-dialog .ac-content.ac-enlarged>:not(.ac-large):not(.ac-child){display:none!important}
+body .ac-dialog .ac-content.ac-enlarged .ac-large{display:flex!important;flex-direction:column;align-items:center;gap:1.2rem;padding:1rem .3rem;text-align:center}
+body .ac-dialog .ac-large>.ac-art{width:min(66vw,34dvh,16rem);height:min(66vw,34dvh,16rem);border-radius:1.4rem;padding:.5rem}
+body .ac-dialog .ac-large>strong{font-size:clamp(1.9rem,8vw,3.4rem);line-height:1.14;max-width:100%}
+body .ac-dialog .ac-large .ac-actions{width:min(100%,24rem)}
+body .ac-dialog .ac-large .ac-actions button{min-height:54px;font-size:1.05rem}
+body .ac-dialog .ac-large .ac-actions span:empty{display:none}
+body .ac-dialog .ac-large .ac-actions span:not(:empty){flex-basis:100%}
+@media(max-width:32rem){
+ body .ac-dialog .ac-modes{gap:.32rem;padding:.6rem .72rem .1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .ac-dialog .ac-modes button{flex-direction:row;min-height:3.1rem;text-align:left;padding:.32rem .36rem;font-size:.91rem}
+ body .ac-dialog .ac-modes button .ac-art{width:1.96rem;height:1.96rem}
+ body .ac-dialog .ac-deck button.ac-tile{min-height:4.65rem}
+ body .ac-dialog .ac-content.ac-only .ac-deck button.ac-tile{min-height:5.3rem}
+}
+@media print{
+ body .ac-paper .ac-deck .ac-tile{border:1px dashed #394f61;font-size:11pt;padding:3pt}
+ body .ac-paper .ac-deck .ac-art{width:39pt;height:39pt}
+}
+
+/* The phone handoff leaves only the pictures and the way back. */
+body .ac-dialog .ac-spaces .ac-say[hidden]{display:none!important}
+body .ac-dialog .ac-spaces .ac-field select.ac-scenario{
+ appearance:none;padding-right:2.25rem;font-size:1rem;
+ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+ background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-repeat:no-repeat;background-size:6px 6px
+}
+body .ac-dialog .ac-spaces:not(.ac-only)>.ac-child{justify-self:stretch;min-height:46px}
+body .ac-dialog .ac-spaces .ac-feedback:empty{display:none}
+body .ac-dialog .ac-spaces.ac-only>.ac-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;min-height:min(65dvh,33rem)}
+body .ac-dialog .ac-spaces.ac-only button.ac-tile{min-width:0;min-height:clamp(5rem,23dvh,13rem);padding:.5rem .3rem;overflow-wrap:anywhere}
+@media(max-width:32rem) and (orientation:portrait){
+ body .ac-dialog .ac-spaces.ac-only>.ac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .ac-dialog .ac-spaces.ac-only button.ac-tile{min-height:clamp(5.4rem,22dvh,12rem)}
+}
+@media(max-height:29rem) and (orientation:landscape){
+ body .ac-dialog .ac-spaces.ac-only button.ac-tile{min-height:4rem;flex-direction:row}
+ body .ac-dialog .ac-spaces.ac-only button.ac-tile .ac-art{width:2.6rem;height:2.6rem;flex:none}
+}

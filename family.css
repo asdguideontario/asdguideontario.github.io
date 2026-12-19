@@ -182,3 +182,27 @@ body input.fv-tick[type="checkbox"]{min-width:1.55rem;width:1.55rem;min-height:1
   .fv-sheet .plansheet p{white-space:pre-wrap;min-height:24pt}
   .fv-sheet .fv-qr{padding:1cm}.fv-sheet .fv-qr img{width:8cm}
 }
+
+/* Touch-friendly child display for picture cards and activity charts. */
+body .fv-dialog .fv-button.fv-mode{min-height:46px;border-color:var(--fv-accent);font-weight:700}
+body .fv-dialog.fv-child .fv-close,body .fv-dialog.fv-child .fv-foot>:not(.fv-pages),body .fv-dialog.fv-child .fv-foot:not(:has(.fv-pages)){display:none!important}
+body .fv-dialog .fv-handoff{margin-inline-end:auto}
+body .fv-dialog.fv-child .fv-button.fv-mode{flex:none}
+body .fv-dialog.fv-child .fv-button{touch-action:manipulation;min-height:50px}
+body .fv-dialog.fv-child .fv-board{overflow-wrap:anywhere}
+body .fv-dialog.fv-child .fv-picture{flex-shrink:0}
+body .fv-dialog.fv-child .fv-step{font-size:1.14rem;padding:.7rem;gap:.65rem}
+body .fv-dialog.fv-child .fv-tick{width:1.65rem;height:1.65rem}
+body .fv-dialog.fv-child .fv-tiles .fv-tile{font-size:1.1rem;gap:.3rem;padding:.5rem}
+@media(max-width:40rem){
+ body .fv-dialog.fv-child[open]{inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:none;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ body .fv-dialog.fv-child .fv-body{padding:.7rem}
+ body .fv-dialog.fv-child :is(.fv-top,.fv-foot){padding:.52rem .7rem}
+ body .fv-dialog.fv-child .fv-heading{font-size:1rem}
+ body .fv-dialog.fv-child .fv-tiles .fv-tile{min-height:7.25rem}
+ body .fv-dialog.fv-child .fv-side{padding:.85rem;gap:.45rem}
+ body .fv-dialog.fv-child .fv-pair{gap:.65rem}
+ body .fv-dialog .fv-foot{gap:.5rem}
+ body .fv-dialog .fv-handoff{margin-inline-end:0}
+ body .fv-dialog .fv-foot .fv-pages{flex:1 1 100%;max-width:100%;justify-content:space-between}
+}

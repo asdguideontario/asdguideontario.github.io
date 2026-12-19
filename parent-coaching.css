@@ -112,3 +112,16 @@ body:has(.pc-modal[open]){overflow:hidden}
 .pc-stage .pc-clock{font-size:clamp(2.3rem,8vw,3.7rem)}
 .pc-stage .pc-status{color:var(--ink)}
 @media(max-width:380px){.pc-field{gap:.4rem}.pc-image{flex-basis:45px}}
+
+/* A tap in the child's list updates the original routine. */
+body .pc-modal .pc-stage.pc-child-list{justify-content:start;gap:.7rem}
+body .pc-modal .pc-stage.pc-child-list .pc-panel{display:grid;grid-template-columns:1fr;gap:.2rem;align-items:center;text-align:left;justify-content:stretch;width:100%;min-height:5rem;background:var(--a-soft);color:var(--ink);padding:.85rem 1rem;border:2px solid transparent}
+body .pc-modal .pc-stage.pc-child-list .pc-panel:has(.pc-symbol){grid-template-columns:4.25rem minmax(0,1fr)}
+body .pc-modal .pc-stage.pc-child-list .pc-panel .pc-symbol{grid-area:1/1/3/2;font-size:3rem;margin:0}
+body .pc-modal .pc-stage.pc-child-list .pc-panel strong{font:700 clamp(1.13rem,5vw,1.65rem)/1.2 system-ui}
+body .pc-modal .pc-stage.pc-child-list .pc-panel[aria-pressed=true]{border-color:var(--link);background:var(--card)}
+body .pc-modal .pc-stage.pc-child-list .pc-panel[aria-pressed=true] strong{text-decoration:line-through;text-decoration-thickness:2px}
+body .pc-modal .pc-tap{margin:0;color:var(--ink);font-size:1rem}
+@media(max-width:40rem){
+ body .pc-modal:has(.pc-child-list){width:100vw;max-width:100vw;max-height:100dvh;padding:.8rem}
+}
